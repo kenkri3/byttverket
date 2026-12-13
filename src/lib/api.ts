@@ -32,7 +32,13 @@ async function getJson<T>(sti: string, fallback: T): Promise<{ data: T; live: bo
 export interface ProfilerSvar { ok: boolean; antall: number; profiler: Profil[] }
 export interface OnskerSvar { ok: boolean; antall: number; onsker: Onske[] }
 export interface ProsjekterSvar { ok: boolean; antall: number; prosjekter: Prosjekt[] }
-export interface HelseSvar { ok: boolean; tjeneste: string; tid: string; startTid: string }
+export interface HelseSvar {
+  ok: boolean;
+  tjeneste: string;
+  tid: string;
+  startTid: string;
+  ai?: { aktiv: boolean; modell: string | null };
+}
 
 export async function hentProfiler(): Promise<{ profiler: Profil[]; live: boolean }> {
   const fallback: ProfilerSvar = { ok: true, antall: SEED_PROFILER.length, profiler: SEED_PROFILER };
@@ -75,4 +81,59 @@ export async function sendOnske(payload: {
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json?.feil || `HTTP ${res.status}`);
   return json.onsk as Onske;
+}
+
+// ---------- AI via backend-proxy (Opper DeepSeek). Noekkelen finnes kun i backend. ----------
+
+export interface AiMelding { rolle: "bruker" | "assistent"; tekst: string }
+
+export interface AiMatchForslag {
+  type: string;
+  tittel: string;
+  parter: string[];
+  begrunnelse: string;
+  nesteSteg: string;
+}
+
+export interface AiProsjektplan {
+  oversikt: string;
+  faser: { tittel: string; innhold: string }[];
+  sjekkliste: string[];
+  nesteSteg: string[];
+}
+
+async function postAi<T>(sti: string, body: unknown): Promise<T> {
+  const res = await fetch(`${API_URL}${sti}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(json?.feil || `AI-tjenesten svarte med HTTP ${res.status}. Prøv igjen om et øyeblikk.`);
+  }
+  return json as T;
+}
+
+export async function aiChat(meldinger: AiMelding[]): Promise<string> {
+  const data = await postAi<{ ok: boolean; svar: string }>("/api/ai/chat", { meldinger });
+  return data.svar;
+}
+
+export async function aiMatch(): Promise<AiMatchForslag[]> {
+  const data = await postAi<{ ok: boolean; forslag: AiMatchForslag[] }>("/api/ai/match", {});
+  return data.forslag || [];
+}
+
+export async function aiFormuler(payload: { tekst: string; fag: string; onskerFag: string }): Promise<{
+  tittel: string;
+  beskrivelse: string;
+  verdiForslag: number;
+}> {
+  return postAi("/api/ai/formuler", payload);
+}
+
+export async function aiProsjektplan(prosjektId: string): Promise<AiProsjektplan> {
+  const data = await postAi<{ ok: boolean; plan: AiProsjektplan }>("/api/ai/prosjektplan", { prosjektId });
+  return data.plan;
 }

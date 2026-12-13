@@ -59,6 +59,18 @@ NEXT_PUBLIC_API_URL=https://byttverket-api-production.up.railway.app \
 npm run build   # -> out/
 ```
 
+## AI (Opper DeepSeek) og 3D
+
+- **Aina, AI-assistenten** (chat-widget på alle sider): svarer på norsk, grunnet i ekte backend-data
+  (profiler, ønsker, prosjekter). Drevet av DeepSeek V4.1 Flash via Opper (EU-inferens, ingen trening/logging).
+  API-nøkkelen ligger **kun** i Railway-miljøet (`OPPER_API_KEY`, $5/mnd-tak) — aldri i frontenden eller GitHub.
+- **AI-match på `/utforsk/`:** foreslår direktebytter og bytteringer med begrunnelse og verdianslag.
+- **Formuleringshjelp i `/lag-onske/`:** grovt utkast -> ferdig overskrift, beskrivelse og verdianslag.
+- **Prosjektplan på prosjektsidene:** faser, sjekkliste (søknadsplikt/HMS/fagkrav) og neste steg genereres fra teamdata.
+- **3D på forsiden:** interaktiv rå arkitekturmodell (Three.js, lazy-loaded) med trinnknapper
+  Fundament -> Reisverk -> Takstoler -> Ferdig hytte og fagmerker. Dra for å rotere.
+  Nettlesere uten WebGL får automatisk et bilde i stedet.
+
 ## Fase 2 (planlagt)
 
 Ekte innlogging (Firebase Auth), persistent database, org.nr.-oppslag mot Enhetsregisteret,

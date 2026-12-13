@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import UtforskClient from "@/components/UtforskClient";
+import AiMatchPanel from "@/components/AiMatchPanel";
 
 export const metadata: Metadata = {
   title: "Utforsk fagfolk — Byttverket",
@@ -14,7 +15,8 @@ export default function UtforskSide() {
         Alle profiler bor på den åpne backend-en — ingen innlogging kreves for å se dem. Filtrer på fag og sted,
         og se hvem som tilbyr det du ønsker, eller ønsker det du tilbyr.
       </p>
-      <div className="mt-6">
+      <div className="mt-6 space-y-6">
+        <AiMatchPanel />
         <UtforskClient />
       </div>
     </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import LiveStatus from "@/components/LiveStatus";
+import AiWidget from "@/components/AiWidget";
 import { API_URL } from "@/lib/api";
 
 export const metadata: Metadata = {
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </footer>
+        <AiWidget />
       </body>
     </html>
   );

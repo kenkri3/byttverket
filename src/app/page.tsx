@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SEED_KATEGORIER, SEED_ONSKER, SEED_PROFILER, SEED_PROSJEKTER } from "@/lib/seed";
 import { imgSrc, kr } from "@/lib/api";
 import ProfilKort from "@/components/ProfilKort";
+import Hytte3D from "@/components/Hytte3D";
 
 const STEG = [
   {
@@ -82,6 +83,19 @@ export default function Hjem() {
             </p>
             <p className="text-xs text-stone-500">Terrasse mot tavle og lys · ca. {kr(42000)} i bytteverdi · byttebevis signeres</p>
           </div>
+        </div>
+      </section>
+
+      {/* 3D-MODELL: RÅ ARKITEKTUR */}
+      <section aria-labelledby="tre-d-ts">
+        <h2 id="tre-d-ts" className="text-2xl font-extrabold text-pine-950">Se hytta vokse frem — i rå arkitektur</h2>
+        <p className="mt-2 max-w-2xl leading-relaxed text-stone-600">
+          En interaktiv arkitektmodell i rå utførelse: betongfundament, synlig reisverk og takstoler — slik den
+          faktisk bygges. Bruk trinnknappene og se jobben til arkitekten, murerer, snekkeren, elektrikeren og
+          rørleggeren — fire fag som bytter seg imellom til én ferdig hytte. Dra i modellen for å rotere.
+        </p>
+        <div className="mt-5">
+          <Hytte3D />
         </div>
       </section>
 

@@ -28,6 +28,7 @@ export default function BackendClient() {
   const [tid, setTid] = useState("");
   const [antallProfiler, setAntallProfiler] = useState(12);
   const [antallOnsker, setAntallOnsker] = useState(8);
+  const [aiInfo, setAiInfo] = useState<string>("—");
 
   const oppdater = useCallback(async () => {
     setLaster(true);
@@ -36,6 +37,7 @@ export default function BackendClient() {
     if (h.helse) {
       setStartTid(h.helse.startTid);
       setTid(h.helse.tid);
+      setAiInfo(h.helse.ai?.aktiv ? `Aktiv · ${h.helse.ai.modell || "DeepSeek"}` : "Ikke konfigurert");
     }
     setAntallProfiler(p.profiler.length);
     setAntallOnsker(o.onsker.length);
@@ -56,11 +58,12 @@ export default function BackendClient() {
             {laster ? "Oppdaterer …" : "↻ Sjekk på nytt"}
           </button>
         </div>
-        <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-4">
+        <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-5">
           <div className="rounded-xl bg-stone-50 p-3"><dt className="text-stone-500">Tjeneste</dt><dd className="font-bold text-pine-950">byttverket-api (Railway)</dd></div>
           <div className="rounded-xl bg-stone-50 p-3"><dt className="text-stone-500">Startet</dt><dd className="font-bold text-pine-950">{startTid ? formaterTid(startTid) : "—"}</dd></div>
           <div className="rounded-xl bg-stone-50 p-3"><dt className="text-stone-500">Profiler via API</dt><dd className="font-bold text-pine-950">{antallProfiler}</dd></div>
           <div className="rounded-xl bg-stone-50 p-3"><dt className="text-stone-500">Ønsker via API</dt><dd className="font-bold text-pine-950">{antallOnsker}</dd></div>
+          <div className="rounded-xl bg-pine-50 p-3"><dt className="text-stone-500">AI (Opper DeepSeek)</dt><dd className="break-words font-bold text-pine-950">{aiInfo}</dd></div>
         </dl>
         {tid && <p className="mt-3 text-xs text-stone-500">Siste svar fra /api/health: {formaterTid(tid)} · Ingen innlogging kreves for å lese noe av dette.</p>}
       </section>

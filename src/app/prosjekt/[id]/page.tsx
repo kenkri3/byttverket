@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SEED_PROFIL_BY_ID } from "@/lib/seed-extra";
 import { SEED_PROSJEKTER } from "@/lib/seed";
 import { imgSrc, kr } from "@/lib/api";
+import AiProsjektplan from "@/components/AiProsjektplan";
 
 export function generateStaticParams() {
   return SEED_PROSJEKTER.map((p) => ({ id: p.id }));
@@ -103,6 +104,8 @@ export default async function ProsjektSide({ params }: { params: Promise<{ id: s
           </div>
         </aside>
       </section>
+
+      <AiProsjektplan prosjektId={prosjekt.id} />
     </div>
   );
 }
