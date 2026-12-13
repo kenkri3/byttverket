@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pine-950: #0c2b21;
+  --color-pine-900: #123528;
+  --color-pine-800: #1a4636;
+  --color-pine-700: #225945;
+  --color-pine-100: #dcebe3;
+  --color-pine-50: #eef5f1;
+  --color-wood-500: #d97706;
+  --color-wood-400: #f59e0b;
+  --color-paper: #faf7f2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: #1c2521;
+  font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+::selection {
+  background: #f59e0b;
+  color: #123528;
+}

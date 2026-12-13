@@ -1,0 +1,48 @@
+name: Deploy Byttverket til GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hent kode
+        uses: actions/checkout@v4
+      - name: Sett opp Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Installerer avhengigheter (inkl. dev, for TypeScript/Tailwind i bygg)
+        run: npm ci --include=dev
+      - name: Bygg statisk eksport for GitHub Pages
+        env:
+          NEXT_PUBLIC_BASE_PATH: /byttverket
+          NEXT_PUBLIC_API_URL: https://byttverket-api-production.up.railway.app
+        run: npm run build
+      - name: Last opp Pages-artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy til GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
