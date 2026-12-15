@@ -22,19 +22,21 @@ export default function AiProsjektplan({ prosjektId }: { prosjektId: string }) {
 
   return (
     <section className="rounded-3xl border border-pine-700 bg-pine-50 p-6 shadow-sm" aria-label="AI-prosjektplan">
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-pine-900 text-white" aria-hidden>✦</span>
-        <div className="min-w-0 flex-1">
-          <h2 className="font-extrabold text-pine-950">Prosjektplan fra AI-en</h2>
-          <p className="text-sm text-stone-600">
-            Aina ser team, faser og åpne roller i dette prosjektet — og lager en plan med sjekkliste for søknad, HMS og fagkrav.
-          </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 flex-1 items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pine-900 text-white" aria-hidden>✦</span>
+          <div className="min-w-0 flex-1">
+            <h2 className="font-extrabold text-pine-950">Prosjektplan fra AI-en</h2>
+            <p className="text-sm text-stone-600">
+              Aina ser team, faser og åpne roller i dette prosjektet — og lager en plan med sjekkliste for søknad, HMS og fagkrav.
+            </p>
+          </div>
         </div>
         <button
           type="button"
           onClick={() => void lagPlan()}
           disabled={laster}
-          className="shrink-0 rounded-full bg-pine-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-pine-700 disabled:opacity-50"
+          className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-full bg-pine-900 px-5 text-sm font-bold text-white hover:bg-pine-700 disabled:opacity-50 sm:w-auto"
         >
           {laster ? "Aina planlegger …" : plan ? "Lag planen på nytt" : "Lag prosjektplan"}
         </button>

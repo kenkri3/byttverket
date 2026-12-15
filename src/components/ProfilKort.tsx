@@ -2,16 +2,17 @@ import Link from "next/link";
 import type { Profil } from "@/lib/types";
 import { imgSrc, kr } from "@/lib/api";
 
-export default function ProfilKort({ profil }: { profil: Profil }) {
+export default function ProfilKort({ profil, className = "" }: { profil: Profil; className?: string }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-      <div className="relative h-44 overflow-hidden">
+    <article className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${className}`}>
+      <div className="relative h-40 overflow-hidden bg-stone-100 sm:h-44">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={imgSrc(profil.bilde)}
           alt={`${profil.fag} i arbeid — ${profil.navn}`}
           className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           loading="lazy"
+          decoding="async"
         />
         <div className="absolute left-3 top-3 flex gap-1.5">
           {profil.verifisert && (
@@ -32,7 +33,7 @@ export default function ProfilKort({ profil }: { profil: Profil }) {
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div>
           <h3 className="text-base font-bold text-pine-950">
-            <Link href={`/profil/${profil.id}/`} className="hover:text-pine-700 hover:underline">
+            <Link href={`/profil/${profil.id}/`} className="inline-flex min-h-11 items-center hover:text-pine-700 hover:underline">
               {profil.navn}
             </Link>
           </h3>
@@ -54,7 +55,7 @@ export default function ProfilKort({ profil }: { profil: Profil }) {
           </span>
           <Link
             href={`/profil/${profil.id}/`}
-            className="rounded-full bg-pine-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-pine-700"
+            className="inline-flex min-h-11 items-center rounded-full bg-pine-900 px-4 text-xs font-semibold text-white hover:bg-pine-700"
           >
             Se profil
           </Link>

@@ -6,9 +6,17 @@ export const metadata: Metadata = {
   description: "Slik bytter du lovlig i Norge: skatt på byttehandel, MVA, faktura med motregning, regulerte fag, søknadsplikt og HMS."
 };
 
-function Seksjon({ tittel, children }: { tittel: string; children: React.ReactNode }) {
+const INNHOLD = [
+  { id: "skatt", tittel: "1. Byttehandel er skattepliktig" },
+  { id: "faktura", tittel: "2. Faktura med motregning" },
+  { id: "regulerte-fag", tittel: "3. Regulerte fag" },
+  { id: "soknadsplikt", tittel: "4. Søknadsplikt og HMS" },
+  { id: "personvern", tittel: "5. Personvern og tillit" }
+];
+
+function Seksjon({ id, tittel, children }: { id: string; tittel: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+    <section id={id} className="scroll-mt-20 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
       <h2 className="text-xl font-extrabold text-pine-950">{tittel}</h2>
       <div className="mt-3 space-y-3 text-sm leading-relaxed text-stone-700">{children}</div>
     </section>
@@ -28,7 +36,20 @@ export default function ReglerSide() {
         </p>
       </div>
 
-      <Seksjon tittel="1. Byttehandel er skattepliktig til markedsverdi">
+      <nav aria-label="Innhold på siden" className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <h2 className="text-sm font-extrabold uppercase tracking-wide text-pine-900">Innhold</h2>
+        <ul className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
+          {INNHOLD.map((i) => (
+            <li key={i.id}>
+              <a href={`#${i.id}`} className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-pine-800 underline decoration-stone-300 underline-offset-2 hover:bg-pine-50 hover:text-pine-950">
+                {i.tittel}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <Seksjon id="skatt" tittel="1. Byttehandel er skattepliktig til markedsverdi">
         <p>
           Når du får en tjeneste i bytte mot en annen, har du mottatt en naturalytelse med en verdi.
           Etter skatteloven beskattes slik inntekt til <strong>markedsverdi</strong> (det det ville kostet å kjøpe tjenesten).
@@ -41,7 +62,7 @@ export default function ReglerSide() {
         </ul>
       </Seksjon>
 
-      <Seksjon tittel="2. Faktura med motregning — slik gjør bedrifter det">
+      <Seksjon id="faktura" tittel="2. Faktura med motregning — slik gjør bedrifter det">
         <p>
           To bedrifter som bytter tjenester utsteder hver sin faktura med avtalt verdi og noterer at oppgjør skjer
           ved motregning. Netto kontantoppgjør blir null når verdiene er like, men begge fakturaene viser reell
@@ -54,7 +75,7 @@ export default function ReglerSide() {
         </p>
       </Seksjon>
 
-      <Seksjon tittel="3. Regulerte fag — kun registrert virksomhet">
+      <Seksjon id="regulerte-fag" tittel="3. Regulerte fag — kun registrert virksomhet">
         <ul className="list-disc space-y-1.5 pl-5">
           <li><strong>Elektrisk arbeid:</strong> Kan bare utføres av virksomhet registrert hos Direktoratet for samfunnssikkerhet og beredskap (DSB) innenfor sitt område. Private «elsker»-avtaler er ikke lovlige utførelser.</li>
           <li><strong>Rørlegger/VVS:</strong> Arbeid på vann- og avløpsinstallasjoner skal utføres av kvalifisert/foretak med relevant godkjenning; mange kommuner krever dokumentasjon ved tilkobling.</li>
@@ -63,7 +84,7 @@ export default function ReglerSide() {
         <p>Derfor merker Byttverket regulerte fag tydelig («Registrert fag») på profiler og ønsker.</p>
       </Seksjon>
 
-      <Seksjon tittel="4. Søknadsplikt og byggherreansvar (HMS/SHA)">
+      <Seksjon id="soknadsplikt" tittel="4. Søknadsplikt og byggherreansvar (HMS/SHA)">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>Mye småarbeid er unntatt fra søknad, men tilbygg, påbygg, bruksendring og riving over visse størrelser er <strong>søknadspliktige</strong>. Sjekk alltid mot kommunens nettsider før dere begynner.</li>
           <li>Som byggherre har du ansvar for sikkerheten på byggeplassen (SHA/HMS), jf. byggherreforskriften — også ved bytteprosjekter. Fordelene med å bytte opphever ikke ansvaret.</li>
@@ -71,7 +92,7 @@ export default function ReglerSide() {
         </ul>
       </Seksjon>
 
-      <Seksjon tittel="5. Personvern og tillit på plattformen">
+      <Seksjon id="personvern" tittel="5. Personvern og tillit på plattformen">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>Vi ber aldri om fødselsnummer eller BankID i MVP-en. Telefon og e-post deles først når dere selv avtaler et bytte.</li>
           <li>Anmeldelser gis bare etter dokumenterte, fullførte bytter — det er tilliten som er valutaen her.</li>

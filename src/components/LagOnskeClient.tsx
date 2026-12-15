@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { sendOnske, aiFormuler, kr } from "@/lib/api";
 import type { Onske } from "@/lib/types";
 
 const FAG_VALG = [
   "Snekker", "Elektriker", "Rørlegger", "Arkitekt", "Maler", "Murer", "Flislegger",
   "Interiørarkitekt", "Landskapsarkitekt", "Takstmann", "Bilmekaniker", "Fotograf",
-  "Webutvikler", "Graving og transport", "Annet fag"
+  "Webutvikler", "Webdesign", "Graving og transport", "Privatperson", "Annet fag"
 ];
 
-const inputCls = "mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-100";
+const inputCls = "mt-1 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-100";
 
 export default function LagOnskeClient() {
   const [skjema, setSkjema] = useState({
@@ -32,6 +32,39 @@ export default function LagOnskeClient() {
   const [aiLaster, setAiLaster] = useState(false);
   const [aiFeil, setAiFeil] = useState<string | null>(null);
   const [aiMelding, setAiMelding] = useState<string | null>(null);
+
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const hent = (nøkkel: string) => p.get(nøkkel);
+    setSkjema((s) => {
+      const neste = { ...s };
+      const tittel = hent("tittel");
+      const fag = hent("fag");
+      const onskerFag = hent("onskerFag");
+      const sted = hent("sted");
+      const verdiKr = hent("verdiKr");
+      const tidsvindu = hent("tidsvindu");
+      const beskrivelse = hent("beskrivelse");
+      if (tittel) neste.tittel = tittel;
+      if (fag) neste.fag = fag;
+      if (onskerFag) neste.onskerFag = onskerFag;
+      if (sted) neste.sted = sted;
+      if (verdiKr) neste.verdiKr = verdiKr;
+      if (tidsvindu) neste.tidsvindu = tidsvindu;
+      if (beskrivelse) neste.beskrivelse = beskrivelse;
+      return neste;
+    });
+  }, []);
+
+  const [fagValg, setFagValg] = useState<string[]>(FAG_VALG);
+  useEffect(() => {
+    setFagValg((velg) => {
+      const ut = [...velg];
+      if (skjema.fag && !ut.includes(skjema.fag)) ut.push(skjema.fag);
+      if (skjema.onskerFag && !ut.includes(skjema.onskerFag)) ut.push(skjema.onskerFag);
+      return ut;
+    });
+  }, [skjema.fag, skjema.onskerFag]);
 
   function oppdater(felt: keyof typeof skjema, verdi: string) {
     setSkjema((s) => ({ ...s, [felt]: verdi }));
@@ -119,10 +152,10 @@ export default function LagOnskeClient() {
             rows={3}
             maxLength={800}
             placeholder="F.eks.: trenger nytt el-anlegg på hytta til sommeren, er snekker og kan bygge terrasse tilbake …"
-            className="w-full rounded-2xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-pine-700"
+          className="w-full rounded-2xl border border-stone-300 bg-white px-3.5 py-2.5 text-base outline-none focus:border-pine-700"
           />
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" onClick={() => void aiHjelp()} disabled={aiLaster} className="rounded-full bg-pine-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-pine-700 disabled:opacity-50">
+            <button type="button" onClick={() => void aiHjelp()} disabled={aiLaster} className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-pine-900 px-5 text-sm font-bold text-white hover:bg-pine-700 disabled:opacity-50 sm:w-auto">
               {aiLaster ? "Aina formulerer …" : "✦ Formuler med AI"}
             </button>
             {aiMelding && <span className="text-sm font-medium text-emerald-800">{aiMelding}</span>}
@@ -135,7 +168,7 @@ export default function LagOnskeClient() {
         {feil && (
           <p className="mb-4 rounded-xl bg-red-50 p-3 text-sm font-medium text-red-800" role="alert">{feil}</p>
         )}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="block text-sm font-semibold text-pine-950 sm:col-span-2">
             Overskrift på ønsket
             <input required value={skjema.tittel} onChange={(e) => oppdater("tittel", e.target.value)} placeholder="F.eks. Snekker ønsker elektriker til hytte i Rauland" className={inputCls} maxLength={120} />
@@ -143,13 +176,13 @@ export default function LagOnskeClient() {
           <label className="block text-sm font-semibold text-pine-950">
             Ditt fag
             <select value={skjema.fag} onChange={(e) => oppdater("fag", e.target.value)} className={inputCls}>
-              {FAG_VALG.map((f) => <option key={f}>{f}</option>)}
+              {fagValg.map((f) => <option key={f}>{f}</option>)}
             </select>
           </label>
           <label className="block text-sm font-semibold text-pine-950">
             Jeg ønsker
             <select value={skjema.onskerFag} onChange={(e) => oppdater("onskerFag", e.target.value)} className={inputCls}>
-              {FAG_VALG.map((f) => <option key={f}>{f}</option>)}
+              {fagValg.map((f) => <option key={f}>{f}</option>)}
             </select>
           </label>
           <label className="block text-sm font-semibold text-pine-950">
@@ -170,7 +203,7 @@ export default function LagOnskeClient() {
             <span className="mt-1 block text-xs font-normal text-stone-500">{skjema.beskrivelse.length}/600 tegn · Demo: sendes til åpen backend uten innlogging.</span>
           </label>
         </div>
-        <button type="submit" disabled={sender} className="mt-5 rounded-full bg-pine-900 px-6 py-3 text-sm font-bold text-white hover:bg-pine-700 disabled:opacity-50">
+        <button type="submit" disabled={sender} className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-pine-900 px-6 text-sm font-bold text-white hover:bg-pine-700 disabled:opacity-50 sm:w-auto">
           {sender ? "Sender til backend …" : "Publiser ønske på tavla →"}
         </button>
       </form>

@@ -12,10 +12,10 @@ import type * as ThreeTypes from "three";
  */
 
 const TRINN = [
-  { nr: 1, label: "Fundament", tekst: "Fundament og grunnmuren er på plass — murer, rørlegger (vann/avløp) og elektriker (jord og føringsveier) har gjort sitt under gulvet." },
+  { nr: 1, label: "Fundament", tekst: "Fundament og grunnmuren er på plass — rørlegger (vann/avløp) og elektriker (jord og føringsveier) har gjort sitt under gulvet." },
   { nr: 2, label: "Reisverk", tekst: "Snekkeren har reist stolper, bjelker og veggstender. Arkitektens tegning begynner å vise seg i rommet." },
   { nr: 3, label: "Takstoler", tekst: "Takstolene er montert. Takformen står — nå mangler bare tekking, vinduer og dører." },
-  { nr: 4, label: "Ferdig hytte", tekst: "Ferdig hytte: tak, vinduer og dør på plass, elektrikeren har koblet strømmen og pipa mureren er ferdig. Fire fag, ett team, ett bytte." }
+  { nr: 4, label: "Ferdig hytte", tekst: "Ferdig hytte: tak, vinduer og dør på plass, elektrikeren har koblet strømmen og pipa er murt ferdig. Fire fag, ett team, ett bytte." }
 ];
 
 interface Visning {
@@ -591,51 +591,58 @@ export default function Hytte3D() {
         ref={beholderRef}
         role="img"
         aria-label="Interaktiv 3D-modell: hytte i rå arkitektur med fundament, reisverk og takstoler. Dra for å rotere, bruk knappene under for byggetrinn."
-        className="relative h-[380px] w-full touch-none overflow-hidden rounded-3xl border border-stone-300 bg-gradient-to-b from-sky-100 via-[#eef3f6] to-[#e7ddc8] shadow-inner sm:h-[440px]"
+        className="relative h-80 w-full touch-none overflow-hidden rounded-3xl border border-stone-300 bg-gradient-to-b from-sky-100 via-[#eef3f6] to-[#e7ddc8] shadow-inner sm:h-[440px]"
       >
         {webglFeil && (
-          <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+          <div className="absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imgSrc("hytte.jpg")} alt="Rød hytte i fjellet" className="max-h-64 rounded-2xl object-cover shadow" />
-            <p className="text-sm text-stone-600">3D-visningen trenger WebGL, som denne nettleseren ikke ga tilgang til. Her er et bilde av hytta i stedet.</p>
+            <img src={imgSrc("hytte.jpg")} alt="Rød hytte i fjellet" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-pine-950/85 via-pine-950/20 to-transparent" aria-hidden />
+            <p className="absolute bottom-14 left-4 right-4 text-sm font-medium leading-snug text-white">
+              Her vises et bilde av hytta fordi denne nettleseren ikke gir 3D-tilgang (WebGL). Åpne i en nettleser med GPU-støtte for den interaktive modellen.
+            </p>
           </div>
         )}
         <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1.5 text-xs font-bold text-pine-900 shadow-sm backdrop-blur">
-          🧱 Rå arkitekturmodell · dra for å rotere
+          🧱 Rå arkitekturmodell{webglFeil ? " · bildevisning" : " · dra for å rotere"}
         </span>
         <span className="pointer-events-none absolute bottom-4 right-4 rounded-full bg-pine-900/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
-          Trinn {trinn} av 4 · {TRINN[trinn - 1]?.label}
+          {webglFeil ? "Bildevisning" : `Trinn ${trinn} av 4 · ${TRINN[trinn - 1]?.label}`}
         </span>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Byggetrinn for 3D-modellen">
-        {TRINN.map((t) => (
-          <button
-            key={t.nr}
-            type="button"
-            onClick={() => setTrinn(t.nr)}
-            aria-pressed={trinn === t.nr}
-            className={`rounded-full px-4 py-2 text-sm font-bold transition ${
-              trinn === t.nr
-                ? "bg-pine-900 text-white shadow"
-                : "border border-stone-300 bg-white text-pine-950 hover:border-pine-700"
-            }`}
-          >
-            {t.nr}. {t.label}
-          </button>
-        ))}
-        <span className="mx-1 hidden h-6 w-px bg-stone-300 sm:block" aria-hidden />
-        <button
-          type="button"
-          onClick={() => nullstillVisning()}
-          className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-pine-950 hover:border-pine-700"
-        >
-          ↺ Nullstill vinkel
-        </button>
-      </div>
-      <p className="mt-3 min-h-12 text-sm leading-relaxed text-stone-600" aria-live="polite">
-        {aktivTekst}
-      </p>
+      {!webglFeil && (
+        <>
+          <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Byggetrinn for 3D-modellen">
+            {TRINN.map((t) => (
+              <button
+                key={t.nr}
+                type="button"
+                onClick={() => setTrinn(t.nr)}
+                aria-pressed={trinn === t.nr}
+                className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-bold transition ${
+                  trinn === t.nr
+                    ? "bg-pine-900 text-white shadow"
+                    : "border border-stone-300 bg-white text-pine-950 hover:border-pine-700"
+                }`}
+              >
+                {t.nr}. {t.label}
+              </button>
+            ))}
+            <span className="mx-1 hidden h-6 w-px bg-stone-300 sm:block" aria-hidden />
+            <button
+              type="button"
+              onClick={() => nullstillVisning()}
+              className="inline-flex min-h-11 items-center rounded-full border border-stone-300 bg-white px-4 text-sm font-semibold text-pine-950 hover:border-pine-700"
+            >
+              ↺ Nullstill vinkel
+            </button>
+          </div>
+          <p className="mt-3 min-h-12 text-sm leading-relaxed text-stone-600" aria-live="polite">
+            {aktivTekst}
+          </p>
+        </>
+      )}
     </div>
   );
 }

@@ -28,7 +28,8 @@ export default function BackendClient() {
   const [tid, setTid] = useState("");
   const [antallProfiler, setAntallProfiler] = useState(12);
   const [antallOnsker, setAntallOnsker] = useState(8);
-  const [aiInfo, setAiInfo] = useState<string>("—");
+  const [aiAktiv, setAiAktiv] = useState(false);
+  const [aiModell, setAiModell] = useState("");
 
   const oppdater = useCallback(async () => {
     setLaster(true);
@@ -37,7 +38,8 @@ export default function BackendClient() {
     if (h.helse) {
       setStartTid(h.helse.startTid);
       setTid(h.helse.tid);
-      setAiInfo(h.helse.ai?.aktiv ? `Aktiv · ${h.helse.ai.modell || "DeepSeek"}` : "Ikke konfigurert");
+      setAiAktiv(Boolean(h.helse.ai?.aktiv));
+      setAiModell(h.helse.ai?.modell || "");
     }
     setAntallProfiler(p.profiler.length);
     setAntallOnsker(o.onsker.length);
@@ -54,16 +56,20 @@ export default function BackendClient() {
             <span className={`h-2.5 w-2.5 rounded-full ${live ? "bg-emerald-500" : "bg-amber-500"}`} />
             {laster ? "Sjekker …" : live ? "Backend svarer live" : "Backend ikke nådd — demo-data vises"}
           </span>
-          <button type="button" onClick={() => void oppdater()} disabled={laster} className="rounded-full border border-pine-900 px-4 py-1.5 text-sm font-bold text-pine-900 hover:bg-pine-50 disabled:opacity-50">
+          <button type="button" onClick={() => void oppdater()} disabled={laster} className="inline-flex min-h-11 items-center rounded-full border border-pine-900 px-4 text-sm font-bold text-pine-900 hover:bg-pine-50 disabled:opacity-50">
             {laster ? "Oppdaterer …" : "↻ Sjekk på nytt"}
           </button>
         </div>
-        <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-5">
+        <dl className="mt-5 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-xl bg-stone-50 p-3"><dt className="text-stone-500">Tjeneste</dt><dd className="font-bold text-pine-950">byttverket-api (Railway)</dd></div>
           <div className="rounded-xl bg-stone-50 p-3"><dt className="text-stone-500">Startet</dt><dd className="font-bold text-pine-950">{startTid ? formaterTid(startTid) : "—"}</dd></div>
           <div className="rounded-xl bg-stone-50 p-3"><dt className="text-stone-500">Profiler via API</dt><dd className="font-bold text-pine-950">{antallProfiler}</dd></div>
           <div className="rounded-xl bg-stone-50 p-3"><dt className="text-stone-500">Ønsker via API</dt><dd className="font-bold text-pine-950">{antallOnsker}</dd></div>
-          <div className="rounded-xl bg-pine-50 p-3"><dt className="text-stone-500">AI (Opper DeepSeek)</dt><dd className="break-words font-bold text-pine-950">{aiInfo}</dd></div>
+          <div className="rounded-xl bg-pine-50 p-3 sm:col-span-2 lg:col-span-4">
+            <dt className="text-stone-500">AI (Opper DeepSeek)</dt>
+            <dd className="font-bold text-pine-950">{aiAktiv ? "Aktiv · DeepSeek V4.1 Flash (EU-inferens)" : "Ikke konfigurert"}</dd>
+            {aiModell && <dd className="mt-1 break-all font-mono text-xs text-stone-600">{aiModell}</dd>}
+          </div>
         </dl>
         {tid && <p className="mt-3 text-xs text-stone-500">Siste svar fra /api/health: {formaterTid(tid)} · Ingen innlogging kreves for å lese noe av dette.</p>}
       </section>
@@ -72,9 +78,9 @@ export default function BackendClient() {
         <h2 className="border-b border-stone-100 p-5 font-extrabold text-pine-950">Åpne endepunkter — prøv dem i nettleseren</h2>
         <ul className="divide-y divide-stone-100">
           {ENDEPUNKTER.map((e) => (
-            <li key={e.sti} className="flex flex-wrap items-center gap-2 px-5 py-3 text-sm">
-              <span className="w-44 font-semibold text-pine-950">{e.navn}</span>
-              <a href={`${API_URL}${e.sti}`} target="_blank" rel="noreferrer" className="break-all font-mono text-pine-700 underline hover:text-pine-900">
+            <li key={e.sti} className="flex flex-col gap-1 px-5 py-3 text-sm sm:flex-row sm:items-center sm:gap-3">
+              <span className="shrink-0 font-semibold text-pine-950 sm:w-44">{e.navn}</span>
+              <a href={`${API_URL}${e.sti}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center break-all font-mono text-xs text-pine-700 underline hover:text-pine-900 sm:text-sm">
                 {API_URL}{e.sti}
               </a>
             </li>

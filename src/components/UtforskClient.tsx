@@ -45,7 +45,7 @@ export default function UtforskClient() {
   return (
     <div>
       <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="block text-sm">
             <span className="mb-1 block font-semibold text-pine-950">Søk</span>
             <input
@@ -53,24 +53,24 @@ export default function UtforskClient() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Fag, sted eller tjeneste …"
-              className="w-full rounded-xl border border-stone-300 px-3 py-2.5 outline-none focus:border-pine-700"
+              className="min-h-11 w-full rounded-xl border border-stone-300 px-3 py-2.5 text-base outline-none focus:border-pine-700"
             />
           </label>
           <label className="block text-sm">
             <span className="mb-1 block font-semibold text-pine-950">Fag</span>
-            <select value={fag} onChange={(e) => setFag(e.target.value)} className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5">
+            <select value={fag} onChange={(e) => setFag(e.target.value)} className="min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base">
               <option value="alle">Alle fag</option>
               {fagValg.map((f) => <option key={f} value={f}>{f}</option>)}
             </select>
           </label>
           <label className="block text-sm">
             <span className="mb-1 block font-semibold text-pine-950">Sted</span>
-            <select value={sted} onChange={(e) => setSted(e.target.value)} className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5">
+            <select value={sted} onChange={(e) => setSted(e.target.value)} className="min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base">
               <option value="alle">Hele landet</option>
               {stedValg.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </label>
-          <label className="flex items-end gap-2 pb-2.5 text-sm font-medium text-pine-950">
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 pb-2.5 text-sm font-medium text-pine-950">
             <input type="checkbox" checked={kunVerifisert} onChange={(e) => setKunVerifisert(e.target.checked)} className="h-4 w-4 accent-emerald-800" />
             Kun verifisert bedrift
           </label>
@@ -89,7 +89,7 @@ export default function UtforskClient() {
           </p>
         </div>
       ) : (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtrert.map((p) => <ProfilKort key={p.id} profil={p} />)}
         </div>
       )}

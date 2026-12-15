@@ -45,9 +45,9 @@ export default function SlikSide() {
 
       <div className="space-y-6">
         {FORMER.map((f) => (
-          <article key={f.tittel} className="grid overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm md:grid-cols-5">
+          <article key={f.tittel} className="grid grid-cols-1 overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm md:grid-cols-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imgSrc(f.bilde)} alt={f.alt} className="h-48 w-full object-cover md:col-span-2 md:h-full" loading="lazy" />
+            <img src={imgSrc(f.bilde)} alt={f.alt} className="h-48 w-full bg-stone-100 object-cover md:col-span-2 md:aspect-[4/3] md:h-auto" loading="lazy" decoding="async" />
             <div className="p-6 md:col-span-3">
               <h2 className="text-xl font-extrabold text-pine-950">{f.tittel}</h2>
               <p className="mt-2 leading-relaxed text-stone-700">{f.tekst}</p>
@@ -57,7 +57,7 @@ export default function SlikSide() {
         ))}
       </div>
 
-      <section className="grid gap-4 md:grid-cols-3">
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
           <h2 className="font-extrabold text-pine-950">Steg for steg</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-stone-700">
@@ -82,14 +82,14 @@ export default function SlikSide() {
             Plattformen formidler ingen betalinger i MVP-en. Er byttet skjevt, kan differansen faktureres
             mellom partene som et normalt salg — åpent og med kvittering, aldri kontant svart.
           </p>
-          <Link href="/regler/" className="mt-3 inline-block font-bold text-pine-800 underline">Les regler og skatt →</Link>
+          <Link href="/regler/" className="mt-3 inline-flex min-h-11 items-center font-bold text-pine-800 underline">Les regler og skatt →</Link>
         </div>
       </section>
 
       <div className="flex flex-wrap gap-3">
-        <Link href="/utforsk/" className="rounded-full bg-pine-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-pine-700">Utforsk fagfolk</Link>
-        <Link href="/onsketavla/" className="rounded-full border border-pine-900 px-5 py-2.5 text-sm font-bold text-pine-900 hover:bg-pine-50">Se Ønsketavla</Link>
-        <Link href="/lag-onske/" className="rounded-full bg-amber-400 px-5 py-2.5 text-sm font-bold text-pine-950 hover:bg-amber-300">Legg inn ønske</Link>
+        <Link href="/utforsk/" className="inline-flex min-h-11 items-center justify-center rounded-full bg-pine-900 px-5 text-sm font-bold text-white hover:bg-pine-700">Utforsk fagfolk</Link>
+        <Link href="/onsketavla/" className="inline-flex min-h-11 items-center justify-center rounded-full border border-pine-900 px-5 text-sm font-bold text-pine-900 hover:bg-pine-50">Se Ønsketavla</Link>
+        <Link href="/lag-onske/" className="inline-flex min-h-11 items-center justify-center rounded-full bg-amber-400 px-5 text-sm font-bold text-pine-950 hover:bg-amber-300">Legg inn ønske</Link>
       </div>
     </div>
   );

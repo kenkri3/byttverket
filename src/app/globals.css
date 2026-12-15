@@ -14,6 +14,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -25,4 +26,35 @@ body {
 ::selection {
   background: #f59e0b;
   color: #123528;
+}
+
+h1, h2 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Utskrift: kun dokumentet skal ut (byttebevis). Header, footer, AI-widget og skjema skjules. */
+@media print {
+  header, footer, .no-print, .ai-widget, button {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .byttebevis-print {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
