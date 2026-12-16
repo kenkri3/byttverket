@@ -105,6 +105,13 @@ export default function AiWidget() {
               </button>
             </div>
 
+            <p
+              role="note"
+              className="shrink-0 border-b border-stone-200 bg-amber-50 px-3.5 py-2 text-[11px] leading-relaxed text-pine-950"
+            >
+              Du snakker med en AI-assistent. Svarene er AI-genererte og kan inneholde feil.
+            </p>
+
             <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-paper px-3 py-3" aria-live="polite">
               {meldinger.map((m, i) => (
                 <div key={i} className={m.rolle === "bruker" ? "flex justify-end" : "flex justify-start"}>
