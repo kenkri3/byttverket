@@ -62,7 +62,8 @@ npm run build   # -> out/
 ## AI (Opper DeepSeek) og 3D
 
 - **Aina, AI-assistenten** (chat-widget på alle sider): svarer på norsk, grunnet i ekte backend-data
-  (profiler, ønsker, prosjekter). Drevet av DeepSeek V4.1 Flash via Opper (EU-inferens, ingen trening/logging).
+  (profiler, ønsker, prosjekter). Drevet av DeepSeek V4.1 Flash 1214 (`sference/deepseek-ai/DeepSeek-V4.1-Flash-1214`)
+  via Opper (EU-inferens, ingen trening/logging).
   API-nøkkelen ligger **kun** i Railway-miljøet (`OPPER_API_KEY`, $5/mnd-tak) — aldri i frontenden eller GitHub.
 - **AI-match på `/utforsk/`:** foreslår direktebytter og bytteringer med begrunnelse og verdianslag.
 - **Formuleringshjelp i `/lag-onske/`:** grovt utkast -> ferdig overskrift, beskrivelse og verdianslag.

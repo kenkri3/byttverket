@@ -6,8 +6,33 @@
 // Merk: DeepSeek-modeller bruker reasoning-tokens foer svaret, saa max_tokens maa vaere romslig.
 
 const OPPER_BASE = process.env.OPPER_BASE_URL || "https://api.opper.ai/v3/compat";
-const OPPER_MODEL =
-  process.env.OPPER_MODEL || "sference/deepseek-ai/DeepSeek-V4.1-Flash-1017";
+
+// Gamle Opper-ruter som er erstattet av 1214-utgaven av DeepSeek V4.1 Flash.
+// Ukjente ID-er sendes videre som før og avvises av Oppers katalog.
+const LEGACY_MODELLER = {
+  "melious/deepseek-v4.1-flash": "melious/deepseek-v4.1-flash-1214",
+  "melious/deepseek-v4.1-flash-1017": "melious/deepseek-v4.1-flash-1214",
+  "greenpt/deepseek-v4.1-flash": "greenpt/deepseek-v4.1-flash-1214",
+  "greenpt/deepseek-v4.1-flash-1017": "greenpt/deepseek-v4.1-flash-1214",
+  "tensorx/deepseek/deepseek-v4.1-flash": "tensorx/deepseek/deepseek-v4.1-flash-1214",
+  "tensorx/deepseek/deepseek-v4.1-flash-1017": "tensorx/deepseek/deepseek-v4.1-flash-1214",
+  "lyceum/deepseek/deepseek-v4.1-flash": "lyceum/deepseek/deepseek-v4.1-flash-1214",
+  "lyceum/deepseek/deepseek-v4.1-flash-1017": "lyceum/deepseek/deepseek-v4.1-flash-1214",
+  "munito/deepseek-v4.1-flash-1017": "munito/deepseek-v4.1-flash-1214",
+  "sference/deepseek-ai/DeepSeek-V4.1-Flash-1017": "sference/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "mistral/deepseek-v4-1-flash-1017": "melious/deepseek-v4.1-flash-1214",
+  "mistral:eu/deepseek-v4-1-flash-1017": "melious/deepseek-v4.1-flash-1214",
+  "inceptron/deepseek-ai/DeepSeek-V4.1-Flash-1017": "melious/deepseek-v4.1-flash-1214"
+};
+
+function normaliserModell(modell) {
+  const ren = String(modell || "").trim();
+  return LEGACY_MODELLER[ren] || ren;
+}
+
+const OPPER_MODEL = normaliserModell(
+  process.env.OPPER_MODEL || "sference/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+);
 
 function aiAktiv() {
   return Boolean(process.env.OPPER_API_KEY);
@@ -130,4 +155,4 @@ function hentJsonFraTekst(tekst) {
   }
 }
 
-module.exports = { OPPER_MODEL, aiAktiv, kallOpper, lagKontekst, BASIS_PROMPT, hentJsonFraTekst };
+module.exports = { OPPER_MODEL, normaliserModell, aiAktiv, kallOpper, lagKontekst, BASIS_PROMPT, hentJsonFraTekst };
